@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Studio</title>
+  <meta name="description" content="Browser-based wargame counter editor. 174 offline vectors, Wikimedia SVG/PNG search, multi-select clean PNG export, and standalone offline HTML.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./">Token Studio</a>
+      <nav aria-label="Primary">
+        <a href="./app/">Open App</a>
+        <a href="./token-studio.html" download="token-studio.html">Standalone HTML</a>
+        <a href="https://github.com/cushhcishh1/token-studio">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Wargame counter editor in one browser file.</h1>
+        <p class="sub">
+          Design tactical counters in the browser, organize per-wargame asset groups, and export clean PNGs or ready-to-import <code>.wargame</code> packs. Runs offline as a single HTML file with zero dependencies.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./app/">Open Web App</a>
+          <a class="btn" href="./token-studio.html" download="token-studio.html">Download Standalone HTML</a>
+        </div>
+      </section>
+
+      <section class="preview">
+        <div class="view-tabs" role="tablist" aria-label="Preview">
+          <button type="button" role="tab" aria-selected="true" data-panel="p-editor">Editor</button>
+          <button type="button" role="tab" aria-selected="false" data-panel="p-wargames">Wargames</button>
+          <button type="button" role="tab" aria-selected="false" data-panel="p-video">Demo (33s)</button>
+        </div>
+
+        <div class="frame" id="p-editor">
+          <img src="./media/editor.png" alt="Token Studio counter editor">
+        </div>
+        <div class="frame" id="p-wargames" hidden>
+          <img src="./media/wargames.png" alt="Wargames and asset groups view">
+        </div>
+        <div class="frame" id="p-video" hidden>
+          <video controls playsinline preload="metadata" poster="./media/editor.png">
+            <source src="./media/token-creation-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+      </section>
+
+      <section class="notes">
+        <h2>What it does</h2>
+        <ul>
+          <li><strong>174 offline silhouettes + Wikimedia Commons:</strong> 26 UK/MOD land, naval, air, and air-defence vectors plus 148 NATO/OPFOR silhouettes, alongside live Wikimedia search for both <code>SVG</code> and <code>PNG</code> files (format filter, sort by most used/newest, pagination, and silhouette tinting).</li>
+          <li><strong>Multi-select clean PNG export:</strong> Select multiple counters in Wargames to bundle clean artwork PNGs (no live data overlays baked in) into one <code>.zip</code> organized by asset group, or combine them into a single contact <code>Sheet (.png)</code>.</li>
+          <li><strong>Structured wargame packs:</strong> Exports schema v4 <code>.wargame</code> files, <code>orbat.csv</code>, and <code>_display</code> template CSVs with live stat fields kept separate from counter pixels.</li>
+          <li><strong>Zero dependencies:</strong> Pure HTML5, Canvas 2D, and vanilla JavaScript — open online or save the standalone HTML file for offline use anywhere.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>HTML5 · Canvas 2D · Vanilla JS</span>
+      <span>
+        <a href="./app/">Web App</a> ·
+        <a href="./token-studio.html" download="token-studio.html">Standalone HTML</a> ·
+        <a href="https://github.com/cushhcishh1/token-studio/releases/latest">Releases</a> ·
+        <a href="https://github.com/cushhcishh1/token-studio">Source</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const frames = document.querySelectorAll('.frame');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-panel');
+          tabs.forEach((t) => t.setAttribute('aria-selected', t === btn ? 'true' : 'false'));
+          frames.forEach((f) => { f.hidden = f.id !== target; });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

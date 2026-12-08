@@ -1,0 +1,115 @@
+{
+  "projectName": "joint_task_force",
+  "exportedAt": "2026-12-08T14:47:53.052Z",
+  "storage": {
+    "projectSlug": "joint_task_force",
+    "projectDirRel": "projects/joint_task_force/",
+    "wargamePackRel": "imports/joint_task_force.wargame",
+    "localWargameHref": "projects/joint_task_force/imports/joint_task_force.wargame",
+    "orbatCsvRel": "wargame/import/orbat.csv",
+    "localOrbatCsvHref": "projects/joint_task_force/wargame/import/orbat.csv",
+    "templateCsvRel": "wargame/import/templates/joint_task_force.csv",
+    "localTemplateCsvHref": "projects/joint_task_force/wargame/import/templates/joint_task_force.csv",
+    "projectJsonRel": "projects/joint_task_force/joint_task_force.tokenstudio.json",
+    "localManifestHref": "projects/joint_task_force/manifest.json",
+    "buckets": [
+      {
+        "bucket": "raf",
+        "engineDir": "wargame/raf/",
+        "localDirHref": "projects/joint_task_force/wargame/raf/"
+      },
+      {
+        "bucket": "recon_task_group",
+        "engineDir": "wargame/recon_task_group/",
+        "localDirHref": "projects/joint_task_force/wargame/recon_task_group/"
+      },
+      {
+        "bucket": "red",
+        "engineDir": "wargame/red/",
+        "localDirHref": "projects/joint_task_force/wargame/red/"
+      },
+      {
+        "bucket": "royal_navy",
+        "engineDir": "wargame/royal_navy/",
+        "localDirHref": "projects/joint_task_force/wargame/royal_navy/"
+      },
+      {
+        "bucket": "uk_armour",
+        "engineDir": "wargame/uk_armour/",
+        "localDirHref": "projects/joint_task_force/wargame/uk_armour/"
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "pieceId": "b_challenger2_sqn",
+      "name": "b_challenger2_sqn",
+      "bucket": "uk_armour",
+      "engineImage": "uk_armour/b_challenger2_sqn.png",
+      "wargamePng": "wargame/uk_armour/b_challenger2_sqn.png",
+      "pieceJson": "pieces/uk_armour/b_challenger2_sqn.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "b_boxer_mech_inf",
+      "name": "b_boxer_mech_inf",
+      "bucket": "uk_armour",
+      "engineImage": "uk_armour/b_boxer_mech_inf.png",
+      "wargamePng": "wargame/uk_armour/b_boxer_mech_inf.png",
+      "pieceJson": "pieces/uk_armour/b_boxer_mech_inf.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "b_typhoon_fgr4_flt",
+      "name": "b_typhoon_fgr4_flt",
+      "bucket": "raf",
+      "engineImage": "raf/b_typhoon_fgr4_flt.png",
+      "wargamePng": "wargame/raf/b_typhoon_fgr4_flt.png",
+      "pieceJson": "pieces/raf/b_typhoon_fgr4_flt.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "b_type45_daring",
+      "name": "b_type45_daring",
+      "bucket": "royal_navy",
+      "engineImage": "royal_navy/b_type45_daring.png",
+      "wargamePng": "wargame/royal_navy/b_type45_daring.png",
+      "pieceJson": "pieces/royal_navy/b_type45_daring.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "draft_recon_jackal",
+      "name": "draft_recon_jackal",
+      "bucket": "recon_task_group",
+      "engineImage": "recon_task_group/draft_recon_jackal.png",
+      "wargamePng": "wargame/recon_task_group/draft_recon_jackal.png",
+      "pieceJson": "pieces/recon_task_group/draft_recon_jackal.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "b_apache_656_sqn",
+      "name": "b_apache_656_sqn",
+      "bucket": "raf",
+      "engineImage": "raf/b_apache_656_sqn.png",
+      "wargamePng": "wargame/raf/b_apache_656_sqn.png",
+      "pieceJson": "pieces/raf/b_apache_656_sqn.json",
+      "width": 290,
+      "height": 224
+    },
+    {
+      "pieceId": "r_t90m_guards_bn",
+      "name": "r_t90m_guards_bn",
+      "bucket": "red",
+      "engineImage": "red/r_t90m_guards_bn.png",
+      "wargamePng": "wargame/red/r_t90m_guards_bn.png",
+      "pieceJson": "pieces/red/r_t90m_guards_bn.json",
+      "width": 290,
+      "height": 224
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "chat": [],
+  "groups": {
+    "jtf_blue_orbat": {
+      "locked": false,
+      "selectable": true
+    },
+    "jtf_air_wing": {
+      "locked": false,
+      "selectable": true
+    },
+    "jtf_naval_tg": {
+      "locked": false,
+      "selectable": true
+    },
+    "jtf_recon_dev": {
+      "locked": false,
+      "selectable": true
+    },
+    "joint_task_force_raf": {
+      "locked": false,
+      "selectable": true
+    },
+    "joint_task_force_red": {
+      "locked": false,
+      "selectable": true
+    }
+  },
+  "info": {
+    "_current": 1,
+    "_history": 1,
+    "_schema": 4,
+    "_timestamp": 1796741273,
+    "name": "joint_task_force"
+  },
+  "pieces": {
+    "b_challenger2_sqn": {
+      "combat_strength": 22,
+      "health": "100%",
+      "movement": "M8",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "jtf_blue_orbat",
+      "_image": "uk_armour/b_challenger2_sqn.png",
+      "_on": "",
+      "_pos": [
+        -5.25,
+        0,
+        2
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "b_boxer_mech_inf": {
+      "combat_strength": 16,
+      "health": "100%",
+      "movement": "M10",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "jtf_blue_orbat",
+      "_image": "uk_armour/b_boxer_mech_inf.png",
+      "_on": "",
+      "_pos": [
+        -1.75,
+        0,
+        2
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "b_typhoon_fgr4_flt": {
+      "combat_strength": 28,
+      "health": "100%",
+      "movement": "A24",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "jtf_air_wing",
+      "_image": "raf/b_typhoon_fgr4_flt.png",
+      "_on": "",
+      "_pos": [
+        1.75,
+        0,
+        2
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "b_type45_daring": {
+      "combat_strength": 24,
+      "health": "100%",
+      "movement": "N12",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "jtf_naval_tg",
+      "_image": "royal_navy/b_type45_daring.png",
+      "_on": "",
+      "_pos": [
+        5.25,
+        0,
+        2
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "draft_recon_jackal": {
+      "combat_strength": 8,
+      "health": "100%",
+      "movement": "M14",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "jtf_recon_dev",
+      "_image": "recon_task_group/draft_recon_jackal.png",
+      "_on": "",
+      "_pos": [
+        -5.25,
+        0,
+        5.5
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "b_apache_656_sqn": {
+      "combat_strength": 20,
+      "health": "100%",
+      "movement": "A18",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "joint_task_force_raf",
+      "_image": "raf/b_apache_656_sqn.png",
+      "_on": "",
+      "_pos": [
+        -1.75,
+        0,
+        5.5
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "blue",
+      "use": "force"
+    },
+    "r_t90m_guards_bn": {
+      "combat_strength": 24,
+      "health": "100%",
+      "movement": "M8",
+      "text": "",
+      "_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "_display": [
+        {
+          "value": "/text"
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.142
+          ],
+          "value": "/combat_strength",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.832,
+            0.387
+          ],
+          "value": "/health",
+          "wrap": false
+        },
+        {
+          "alignment": 9,
+          "clip": false,
+          "position": [
+            0.841,
+            0.581
+          ],
+          "value": "/movement",
+          "wrap": false
+        }
+      ],
+      "_group": "joint_task_force_red",
+      "_image": "red/r_t90m_guards_bn.png",
+      "_on": "",
+      "_pos": [
+        1.75,
+        0,
+        5.5
+      ],
+      "_revision": 1,
+      "_type": "Piece",
+      "team": "red",
+      "use": "force"
+    }
+  },
+  "tablesurfaces": {}
+}

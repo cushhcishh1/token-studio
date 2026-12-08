@@ -1,0 +1,29 @@
+{
+  "projectName": "opfor_brigade",
+  "storage": {
+    "projectSlug": "opfor_brigade",
+    "projectDirRel": "projects/opfor_brigade/",
+    "wargamePackRel": "imports/opfor_brigade.wargame",
+    "localWargameHref": "projects/opfor_brigade/imports/opfor_brigade.wargame",
+    "orbatCsvRel": "wargame/import/orbat.csv",
+    "localOrbatCsvHref": "projects/opfor_brigade/wargame/import/orbat.csv",
+    "templateCsvRel": "wargame/import/templates/opfor_brigade.csv",
+    "localTemplateCsvHref": "projects/opfor_brigade/wargame/import/templates/opfor_brigade.csv",
+    "projectJsonRel": "projects/opfor_brigade/opfor_brigade.tokenstudio.json",
+    "localManifestHref": "projects/opfor_brigade/manifest.json",
+    "buckets": [
+      {
+        "bucket": "red",
+        "engineDir": "wargame/red/",
+        "localDirHref": "projects/opfor_brigade/wargame/red/"
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "name": "r_2s19_msta_bty",
+      "bucket": "red",
+      "wargamePng": "wargame/red/r_2s19_msta_bty.png"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+value,font_size,position_x,position_y,color_r,color_g,color_b,color_a,alignment,rotation,clip,wrap
+/combat_strength,20,0.832,0.142,0,0,0,255,9,0,FALSE,FALSE
+/health,20,0.832,0.387,0,0,0,255,9,0,FALSE,FALSE
+/movement,20,0.841,0.581,0,0,0,255,9,0,FALSE,FALSE

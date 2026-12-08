@@ -1,0 +1,59 @@
+{
+  "combat_strength": 28,
+  "health": "100%",
+  "movement": "A24",
+  "text": "",
+  "_color": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "_display": [
+    {
+      "value": "/text"
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.832,
+        0.142
+      ],
+      "value": "/combat_strength",
+      "wrap": false
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.832,
+        0.387
+      ],
+      "value": "/health",
+      "wrap": false
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.841,
+        0.581
+      ],
+      "value": "/movement",
+      "wrap": false
+    }
+  ],
+  "_group": "jtf_air_wing",
+  "_image": "raf/b_typhoon_fgr4_flt.png",
+  "_on": "",
+  "_pos": [
+    1.75,
+    0,
+    2
+  ],
+  "_revision": 1,
+  "_type": "Piece",
+  "team": "blue",
+  "use": "force"
+}

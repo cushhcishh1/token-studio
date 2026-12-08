@@ -1,0 +1,59 @@
+{
+  "combat_strength": 24,
+  "health": "100%",
+  "movement": "M8",
+  "text": "",
+  "_color": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "_display": [
+    {
+      "value": "/text"
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.832,
+        0.142
+      ],
+      "value": "/combat_strength",
+      "wrap": false
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.832,
+        0.387
+      ],
+      "value": "/health",
+      "wrap": false
+    },
+    {
+      "alignment": 9,
+      "clip": false,
+      "position": [
+        0.841,
+        0.581
+      ],
+      "value": "/movement",
+      "wrap": false
+    }
+  ],
+  "_group": "joint_task_force_red",
+  "_image": "red/r_t90m_guards_bn.png",
+  "_on": "",
+  "_pos": [
+    1.75,
+    0,
+    5.5
+  ],
+  "_revision": 1,
+  "_type": "Piece",
+  "team": "red",
+  "use": "force"
+}

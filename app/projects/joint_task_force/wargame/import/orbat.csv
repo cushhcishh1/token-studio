@@ -1,0 +1,8 @@
+unit_name,_group,_image,_template,position_x,position_y,combat_strength,health,movement,team,use
+b_challenger2_sqn,jtf_blue_orbat,uk_armour/b_challenger2_sqn.png,joint_task_force,0,0,22,100%,M8,blue,force
+b_boxer_mech_inf,jtf_blue_orbat,uk_armour/b_boxer_mech_inf.png,joint_task_force,3.5,0,16,100%,M10,blue,force
+b_typhoon_fgr4_flt,jtf_air_wing,raf/b_typhoon_fgr4_flt.png,joint_task_force,7,0,28,100%,A24,blue,force
+b_type45_daring,jtf_naval_tg,royal_navy/b_type45_daring.png,joint_task_force,10.5,0,24,100%,N12,blue,force
+draft_recon_jackal,jtf_recon_dev,recon_task_group/draft_recon_jackal.png,joint_task_force,0,3.5,8,100%,M14,blue,force
+b_apache_656_sqn,joint_task_force_raf,raf/b_apache_656_sqn.png,joint_task_force,3.5,3.5,20,100%,A18,blue,force
+r_t90m_guards_bn,joint_task_force_red,red/r_t90m_guards_bn.png,joint_task_force,7,3.5,24,100%,M8,red,force

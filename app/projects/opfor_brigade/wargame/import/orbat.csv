@@ -1,0 +1,2 @@
+unit_name,_group,_image,_template,position_x,position_y,combat_strength,health,movement,team,use
+r_2s19_msta_bty,opfor_1st_regt,red/r_2s19_msta_bty.png,opfor_brigade,0,0,18,100%,M6,red,force

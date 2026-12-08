@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css?v=13">
+  <script defer src="js/zip.js?v=13"></script>
+  <script defer src="js/silhouettes-catalog.js?v=13"></script>
+  <script defer src="js/silhouettes.js?v=13"></script>
+  <script defer src="js/renderer.js?v=13"></script>
+  <script defer src="js/projects.js?v=13"></script>
+  <script defer src="js/app.js?v=13"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Token Studio</div>
+    <div class="nav-switch">
+      <button type="button" class="nav-btn active" id="navEditor">Editor</button>
+      <button type="button" class="nav-btn" id="navManager">Wargames (1)</button>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btnUndo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+      <button type="button" id="btnRedo" title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
+      <span class="header-sep"></span>
+      <button type="button" id="btnExportPng">Export PNG</button>
+      <button type="button" id="btnExportJson" title="Export Wargame JSON (.wargame)">Export JSON</button>
+      <button type="button" class="emerald" id="btnExportZip">Export ZIP</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: EDITOR -->
+  <div class="view active" id="viewEditor">
+    <!-- PHOTO-EDITOR TOOL RAIL -->
+    <nav class="tool-rail" aria-label="Editor Tools">
+      <button type="button" class="tool-btn active" data-tool="select" title="Select / Move / Resize (V)">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5l10 6.2-4.6 1.2-2.2 4.6L3 1.5z"/></svg>
+        <span class="tool-key">V</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="rect" title="Draw Square / Rectangle (R — hold Shift for 1:1)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3" width="11" height="10"/></svg>
+        <span class="tool-key">R</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="circle" title="Draw Circle / Ellipse (O — hold Shift for 1:1)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.3"/></svg>
+        <span class="tool-key">O</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="text" title="Click canvas to add Text (T)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.2 3.5h9.6M8 3.5v9.5"/></svg>
+        <span class="tool-key">T</span>
+      </button>
+      <div class="tool-sep"></div>
+      <button type="button" class="tool-btn" id="toolAddImage" title="Import PNG / SVG Image (I)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="2.8" width="12" height="10.4" rx="1"/><circle cx="5.5" cy="6.2" r="1.1" fill="currentColor" stroke="none"/><path d="M3 12l3.4-3.3 2.3 2.1 2-1.8 2.8 3"/></svg>
+        <span class="tool-key">PNG</span>
+      </button>
+      <button type="button" class="tool-btn" id="toolOpenLibrary" title="UK / MOD Silhouettes &amp; Wikimedia Library (L)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4.2h4.2l1.3 1.5h5.5v6.8h-11z"/></svg>
+        <span class="tool-key">LIB</span>
+      </button>
+    </nav>
+
+    <aside>
+      <div class="sidebar-tabs">
+        <button type="button" class="sidebar-tab active" data-tab="token">Token</button>
+        <button type="button" class="sidebar-tab" data-tab="data">Data</button>
+        <button type="button" class="sidebar-tab" data-tab="library">Library</button>
+      </div>
+
+      <!-- TAB 1: TOKEN SETTINGS & LAYERS -->
+      <div class="tab-pane active" id="tab-token">
+        <div class="section">
+          <div class="section-title">Name &amp; Folder</div>
+          <div class="grid-2">
+            <div class="field">
+              <label><span>Token Name</span></label>
+              <input type="text" id="inpTokenName" placeholder="challenger_1">
+            </div>
+            <div class="field">
+              <label><span>Asset Group</span></label>
+              <input type="text" id="inpTokenFolder" list="folderSuggestions" placeholder="development">
+              <datalist id="folderSuggestions">
+                <option value="development">
+                <option value="blue">
+                <option value="uk_armour">
+                <option value="raf">
+                <option value="royal_navy">
+                <option value="red">
+                <option value="green">
+                <option value="custom">
+              </datalist>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Size (px)</div>
+          <div class="grid-4 field">
+            <button type="button" class="chip" data-res="290x224" title="Standard Rectangular Counter (290×224)">290×224</button>
+            <button type="button" class="chip" data-res="128x128">128×128</button>
+            <button type="button" class="chip" data-res="256x256">256×256</button>
+            <button type="button" class="chip" data-res="512x512">512×512</button>
+          </div>
+          <div class="grid-2 field">
+            <div><label><span>Width</span></label><input type="number" id="resWidth" min="64" max="2048"></div>
+            <div><label><span>Height</span></label><input type="number" id="resHeight" min="64" max="2048"></div>
+          </div>
+          <label class="toggle-label"><input type="checkbox" id="chkLockSquare" checked> Keep square (1:1)</label>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Background &amp; Border</div>
+          <div class="swatches" id="bgSwatches"></div>
+          <div class="row field">
+            <input type="color" id="inpBgColor">
+            <input type="text" id="inpBgHex" class="hex-input" maxlength="7" style="width:82px; flex-shrink:0;">
+            <label class="toggle-label"><input type="checkbox" id="chkBgTransparent"> Transparent</label>
+          </div>
+          <div class="row field">
+            <button type="button" class="chip" id="btnSetBgImage" style="flex:1;">Background Image...</button>
+            <select id="selBgFit" style="width:82px; display:none;">
+              <option value="cover">Cover</option>
+              <option value="contain">Fit</option>
+            </select>
+            <button type="button" class="chip danger" id="btnClearBgImage" style="display:none;">Clear</button>
+            <input type="file" id="bgImageInput" accept="image/*" hidden>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <label class="toggle-label"><input type="checkbox" id="chkShowBorder" checked> Border</label>
+            <input type="color" id="inpBorderColor">
+            <input type="number" id="inpBorderWidth" class="num-compact" min="0" max="24" style="width:54px;" title="Border thickness (px)">
+            <span style="font-size:11px; color:var(--dim);">px</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <span>Layers</span>
+            <span class="badge" id="layerCountBadge">0</span>
+          </div>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TOKEN DATA TABLE & TEMPLATES -->
+      <div class="tab-pane" id="tab-data">
+        <div class="section">
+          <div class="section-title">Token Template</div>
+          <div class="row field">
+            <select id="selTemplate"></select>
+            <button type="button" class="chip danger" id="btnDelTpl" title="Delete custom template" style="display:none;">✕</button>
+          </div>
+          <div class="grid-2 field">
+            <button type="button" class="chip primary" id="btnApplyTpl">Apply</button>
+            <button type="button" class="chip" id="btnApplyTplAll">Apply to All</button>
+          </div>
+          <div class="row">
+            <input type="text" id="inpNewTplName" placeholder="Save layout as...">
+            <button type="button" class="chip" id="btnSaveTpl">Save</button>
+          </div>
+        </div>
+
+        <div class="section" style="padding:10px 11px;">
+          <div class="section-title" style="padding:0 1px;">
+            <span>Token Piece Data</span>
+            <span class="badge" id="attrCountBadge">0</span>
+          </div>
+          <div class="piece-meta-grid">
+            <div><label>team</label><input type="text" id="inpMetaTeam" placeholder="blue"></div>
+            <div><label>use</label>
+              <select id="selMetaUse">
+                <option value="force">force</option>
+                <option value="combat_modifier">combat_modifier</option>
+                <option value="marker">marker</option>
+                <option value="templater">templater</option>
+              </select>
+            </div>
+            <div><label>_group</label><input type="text" id="inpMetaGroup" placeholder="uk_armour"></div>
+            <div><label>_on</label><input type="text" id="inpMetaOn" placeholder="(board)"></div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:44%;">Key</th>
+                <th>Value</th>
+                <th style="width:22px; text-align:center;" title="Show live value on token">👁</th>
+                <th style="width:50px;"></th>
+              </tr>
+            </thead>
+            <tbody id="pieceDataBody"></tbody>
+          </table>
+          <div class="data-add-row">
+            <input type="text" id="inpNewAttrKey" placeholder="key">
+            <input type="text" id="inpNewAttrVal" placeholder="value">
+            <button type="button" class="chip primary" id="btnAddAttr">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SILHOUETTES & WIKIMEDIA UK/MOD -->
+      <div class="tab-pane" id="tab-library">
+        <div class="section">
+          <div class="sub-switch">
+            <button type="button" class="chip active" id="libTabBuiltin">UK / MOD Pack</button>
+            <button type="button" class="chip" id="libTabWiki">Wikimedia</button>
+          </div>
+
+          <div id="libPaneBuiltin">
+            <div class="field">
+              <input type="text" id="inpSilSearch" placeholder="Search 160 silhouettes...">
+            </div>
+            <div class="row field" style="flex-wrap:wrap; gap:4px;">
+              <button type="button" class="chip active" data-silcat="All">All</button>
+              <button type="button" class="chip" data-silcat="Armor">Armor</button>
+              <button type="button" class="chip" data-silcat="Tactical">Tactical</button>
+              <button type="button" class="chip" data-silcat="Aviation">Aviation</button>
+              <button type="button" class="chip" data-silcat="Helicopters">Heli</button>
+              <button type="button" class="chip" data-silcat="Drones">Drones</button>
+              <button type="button" class="chip" data-silcat="Naval">Naval</button>
+              <button type="button" class="chip" data-silcat="Infantry">Infantry</button>
+              <button type="button" class="chip" data-silcat="Fortifications">Fort</button>
+              <button type="button" class="chip" data-silcat="UK / MOD">UK/MOD</button>
+            </div>
+            <div id="silCountMeta" style="font-size:11px; color:var(--dim); margin-bottom:6px;"></div>
+            <div class="lib-grid" id="builtinSilGrid"></div>
+          </div>
+
+          <div id="libPaneWiki" style="display:none;">
+            <div class="wiki-offline-banner" id="wikiOfflineBanner" style="display:none;">
+              <div class="wiki-offline-text" id="wikiOfflineMsg">
+                Offline mode — internet disconnected. All 174 built-in silhouettes work 100% offline.
+              </div>
+              <button type="button" class="chip" id="btnWikiRetry">Retry</button>
+            </div>
+            <div class="row field">
+              <input type="text" id="inpWikiSearch" placeholder="Search Wikimedia (e.g. Challenger 2, RAF badge)...">
+              <button type="button" class="chip" id="btnWikiClear" title="Clear search" style="display:none;">✕</button>
+              <button type="button" class="primary" id="btnWikiSearch">Go</button>
+            </div>
+            <div class="wiki-opts">
+              <select id="selWikiFileType" title="File format filter">
+                <option value="svg_png" selected>SVGs &amp; PNGs</option>
+                <option value="svg">SVGs only</option>
+                <option value="png">PNGs only</option>
+                <option value="all">All images</option>
+              </select>
+              <select id="selWikiSort" title="Sort results">
+                <option value="relevance" selected>Relevance</option>
+                <option value="incoming_links_desc">Most used</option>
+                <option value="create_timestamp_desc">Newest</option>
+              </select>
+              <label class="toggle-label" title="Tint non-transparent pixels to a solid silhouette color"><input type="checkbox" id="chkWikiAutoTint"> Solid</label>
+            </div>
+            <div class="row field" id="wikiPresetChips" style="flex-wrap:wrap;"></div>
+            <div class="empty-hint" id="wikiStatus" style="padding:4px 0 8px; text-align:left;"></div>
+            <div class="lib-grid field" id="wikiSearchGrid"></div>
+            <button type="button" class="chip" id="btnWikiLoadMore" style="display:none; width:100%; margin-top:4px;">Load More Results</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE -->
+    <section class="stage" id="stageDropZone">
+      <div class="stage-bar">
+        <div class="token-switcher">
+          <button type="button" class="chip" id="btnPrevToken" title="Previous token">‹</button>
+          <select id="selActiveToken" title="Switch active token"></select>
+          <button type="button" class="chip" id="btnNextToken" title="Next token">›</button>
+          <button type="button" class="chip" id="btnQuickDupToken" title="Duplicate active token">⧉</button>
+          <button type="button" class="chip" id="btnQuickNewToken" title="Create new token">+</button>
+        </div>
+        <span class="stage-divider"></span>
+        <button type="button" class="chip" id="btnZoomOut" title="Zoom Out (-)">−</button>
+        <button type="button" class="chip zoom-readout" id="zoomLabel" title="Reset zoom to 100% actual pixels (1)">100%</button>
+        <button type="button" class="chip" id="btnZoomIn" title="Zoom In (+)">+</button>
+        <button type="button" class="chip" id="btnZoomFit" title="Fit Canvas (0)">Fit</button>
+        <span class="stage-divider"></span>
+        <label class="toggle-label" title="Show/hide live attribute previews (not baked into PNG)">
+          <input type="checkbox" id="chkPreviewLive" checked> Live Data
+        </label>
+        <input type="file" id="imgFileInput" accept="image/png,image/svg+xml,image/*" multiple hidden>
+      </div>
+
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="canvas-frame">
+          <canvas id="tokenCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="stage-meta" id="stageDimLabel">
+        256 × 256 px • Drag to move • Shift+Drag snaps to grid • Drop PNGs or Cmd/Ctrl+V
+      </div>
+    </section>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="right">
+      <div class="section" style="padding:10px 14px;">
+        <div class="section-title" style="margin-bottom:0;">
+          <span id="inspectorTitle">Inspector</span>
+          <span class="inspector-head-actions">
+            <button type="button" class="chip" id="btnDupSel" disabled title="Duplicate selected">Dup</button>
+            <button type="button" class="chip danger" id="btnDelSel" disabled title="Delete selected">Del</button>
+          </span>
+        </div>
+      </div>
+      <div class="scroll-body">
+        <div class="section" id="inspectorBody" style="border-bottom:none;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- VIEW 2: WARGAMES & ASSETS -->
+  <div class="view" id="viewManager">
+    <div class="mgr-toolbar">
+      <div class="row" style="gap:8px;">
+        <span class="mgr-view-title" id="mgrViewTitle">All Wargames</span>
+        <input type="text" id="inpProjectName" class="mgr-proj-rename" placeholder="wargame_name" title="Rename active wargame" style="display:none;">
+        <button type="button" class="chip" id="btnTogglePaths" title="Show per-wargame storage paths &amp; file links">Storage Paths ▾</button>
+      </div>
+      <div class="row" style="gap:6px;">
+        <input type="text" id="mgrSearch" placeholder="Search assets..." style="width:175px;">
+        <button type="button" class="chip" id="btnMgrSelectAll">Select All</button>
+        <button type="button" id="btnLoadProject" title="Import .tokenstudio.json, .wargame, or template .csv">Import</button>
+        <input type="file" id="loadProjectInput" accept=".json,.tokenstudio.json,.wargame,.csv,application/json,text/csv" hidden>
+        <button type="button" id="btnSaveProject">Save</button>
+        <button type="button" class="primary" id="btnMgrNewToken">+ New Asset</button>
+      </div>
+    </div>
+
+    <div class="mgr-storage-drawer" id="mgrStorageBar" style="display:none;"></div>
+
+    <div class="mgr-bulk" id="mgrBulkBar">
+      <span id="mgrSelCount" style="font-weight:600; font-size:12px;">0 selected</span>
+      <div class="row" style="flex-wrap:wrap;">
+        <input type="text" id="inpMgrBulkFolder" list="folderSuggestions" placeholder="Target asset group..." style="width:140px;">
+        <button type="button" class="chip" id="btnMgrBulkFolder">Move to Group</button>
+        <select id="selMgrBulkRes" style="width:100px;">
+          <option value="290x224" selected>290×224</option>
+          <option value="128x128">128×128</option>
+          <option value="256x256">256×256</option>
+          <option value="512x512">512×512</option>
+        </select>
+        <button type="button" class="chip" id="btnMgrBulkResize">Resize</button>
+        <button type="button" class="chip" id="btnMgrBulkStyle" title="Copy active asset's background &amp; border">Copy Style</button>
+        <button type="button" class="chip" id="btnMgrBulkDup">Duplicate</button>
+        <button type="button" class="primary" id="btnMgrBulkExportPngs" title="Bundle selected clean artwork PNGs (no live data) into one .zip organized by asset group">Export PNGs (.zip)</button>
+        <button type="button" class="chip" id="btnMgrBulkExportSheet" title="Combine selected clean artwork tokens (no live data) onto one grid PNG">Sheet (.png)</button>
+        <button type="button" class="chip danger" id="btnMgrBulkDelete">Delete</button>
+      </div>
+    </div>
+
+    <div class="mgr-workspace">
+      <aside class="bucket-rail">
+        <div class="rail-section">
+          <div class="bucket-rail-head">
+            <span>Wargames</span>
+            <button type="button" class="rail-mini-btn" id="btnNewProject" title="Create a new wargame">+ New</button>
+          </div>
+          <div class="rail-list" id="projectMenuList"></div>
+        </div>
+
+        <div class="rail-section rail-buckets">
+          <div class="bucket-rail-head">
+            <span id="assetRailTitle">Assets</span>
+            <span class="rail-hint-inline">Drop to sort</span>
+          </div>
+          <div class="bucket-menu-list" id="bucketMenuList"></div>
+        </div>
+
+        <div class="bucket-add-box">
+          <input type="text" id="inpNewBucket" placeholder="New asset group...">
+          <button type="button" class="chip" id="btnAddBucket" title="Add asset group to active wargame">+</button>
+        </div>
+      </aside>
+
+      <div class="mgr-body">
+        <div id="mgrGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
